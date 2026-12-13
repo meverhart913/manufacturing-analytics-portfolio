@@ -103,3 +103,7 @@ Baseline main: f1ebec8f8f88ef51917eb1ad3047a28825b5e725. Builder: Kairos. All da
 - Run browser smoke tests on all 12 routes, filters, resets, exports, mobile layout, keyboard access, no external network dependencies.
 - Independent review of evidence boundaries, confidentiality, model assumptions, visual accessibility and hiring-manager usefulness.
 - Integrate approved corrections through a reviewed PR. No claim of employer impact or native BI tooling. No hosting/merge authorized by this record.
+
+## Remote readback and correction
+
+At commit 97d290a4c0d4bdbedb7d5a1bd0a1d9c63a9e738a, all 46 intended changed paths were present; the data bundle was read back and parsed (12 cases, 1,728 rows). Found a semicolon inside the first SQL comment that could break the original naive Python statement splitter; corrected the splitter and added independently calculated reference KPI values from the exact remote data bundle (48 overall and 1,728 group-period KPI values). A broad remote content readback attempt exceeded the connector's per-call operation limit; do not claim full content parity. A direct attempt to access the public remote from the local test container failed DNS resolution. Node/SQLite/browser execution remains outstanding. The checked-in CSV files are the reproducible fixture inputs; the initial generator is not committed, so the seed is provenance only, not a regeneration guarantee.
