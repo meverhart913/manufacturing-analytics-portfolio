@@ -22,6 +22,6 @@ The chronology spans frontline work through analytics; it does not imply 25 year
 
 ## Formal foundation
 
-B.S. Mathematics, Indiana University (2020, GPA 4.0); M.S. Business Analytics, University of North Carolina Wilmington (2024, GPA 3.9). Career records document Baldor Six Sigma Green Belt and Lean Flex Flow Master credentials; certificates are not reproduced here.
+B.S. Mathematics, Indiana University (2020, GPA 4.0); M.S. Business Analytics, University of North Carolina Wilmington (2024, GPA 3.9). Career records document Six Sigma Green Belt and Lean Flex Flow Master credentials; certificates are not reproduced here.
 
 [Portfolio home](../README.md)

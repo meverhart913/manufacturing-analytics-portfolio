@@ -27,8 +27,14 @@ def main():
             db.execute("CREATE TABLE observations (" + defs + ")")
             db.executemany("INSERT INTO observations VALUES (" + ",".join("?" for _ in fields) + ")", [[r[f] for f in fields] for r in rows])
             raw = (folder / "analysis.sql").read_text()
-            clean = "\n".join(line for line in raw.splitlines() if not line.lstrip().startswith("--"))
-            statements = [s for s in clean.split(";") if s.strip()]
+            statements = []
+            pending = ""
+            for char in raw:
+                pending += char
+                if char == ";" and sqlite3.complete_statement(pending):
+                    statements.append(pending)
+                    pending = ""
+            assert not pending.strip(), "unexpected trailing SQL"
             assert len(statements) == 2
             aggregate = db.execute(statements[0]).fetchall()
             buckets = db.execute(statements[1]).fetchall()

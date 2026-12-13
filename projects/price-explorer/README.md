@@ -44,7 +44,7 @@ Self-contained Windows packaging is documented for users without a local .NET in
 
 The current validated build is **0.2.8 Excel Export Test 1**. Manual Windows verification confirmed that the previously failing export scenario completes, the workbook opens, the native charts function, and chart-point hover information is available. Persistent chart data labels are not currently shown; that is an enhancement opportunity rather than a failure of the accepted hover requirement.
 
-The earlier Leonardo/customer-search crash path had already been resolved in the 0.2.6 line. The 0.2.8 milestone closes the separate custom-geometry failure encountered while building the Excel Transactions sheet.
+The earlier customer-search crash path had already been resolved in the 0.2.6 line. The 0.2.8 milestone closes the separate custom-geometry failure encountered while building the Excel Transactions sheet.
 
 This validation does not imply that every future feature or deployment scenario is complete. Broader rollout, user adoption, and future enhancements remain separate milestones.
 
@@ -52,7 +52,7 @@ This validation does not imply that every future feature or deployment scenario 
 
 The repository now provides implementation and manual-acceptance evidence for search, caching, charts, and Excel exports through the 0.2.8 milestone. The prior search/export crash paths described in the production handoff are resolved in the tested build.
 
-No realized commercial savings or unsupported performance benchmark is claimed here. Search diagnostics demonstrated that the previously observed Leonardo failure was not a raw-data-volume problem; the root causes were display/export handling of unsupported geometry.
+No realized commercial savings or unsupported performance benchmark is claimed here. Search diagnostics demonstrated that the previously observed customer-search failure was not a raw-data-volume problem; the root causes were display/export handling of unsupported geometry.
 
 ## Technology
 

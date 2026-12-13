@@ -2,7 +2,7 @@
 
 ## Executive summary
 
-Across six years in a dedicated Lean/continuous-improvement role, I led and facilitated manufacturing improvements that addressed quality defects, equipment utilization, operator motion, material flow, and facility layout. The documented work connects shop-floor problems to operational analysis, implemented changes, and annualized savings. The narrative below distinguishes those career-record outcomes from original project measurements that are not published here.
+Across six years in a dedicated Lean/continuous-improvement role, I led a Green Belt project, facilitated Lean events, and contributed to manufacturing improvements addressing quality defects, equipment utilization, operator motion, material flow, and facility layout. The documented work connects shop-floor problems to operational analysis, implemented changes, and annualized savings. The narrative below distinguishes those career-record outcomes from original project measurements that are not published here.
 
 This case study combines several completed projects because together they show the capability more clearly than a collection of isolated Lean-event summaries.
 
@@ -33,7 +33,7 @@ My responsibilities included:
 
 The original project records include internal cost, cycle-time, quality, travel, utilization, and production information. Those source artifacts are not published here.
 
-This portfolio therefore preserves the verified analytical method and business outcomes while withholding employer-sensitive source data and exact internal calculations until disclosure is explicitly approved.
+This portfolio therefore describes the reported analytical methods and career-record outcomes while withholding employer-sensitive source data and exact internal calculations until disclosure is explicitly approved.
 
 ## Approach
 
@@ -75,7 +75,7 @@ Led a Green Belt project addressing recurring finish defects on large industrial
 
 ### Heat-treatment utilization
 
-Analyzed component usage and batch quantities to improve oven loading and reduce the cost of underutilized processing. The project produced substantial documented annualized savings.
+Analyzed component usage and batch quantities to improve oven loading and reduce the cost of underutilized processing. The project produced annualized savings reported in private career records.
 
 ### Point-of-use hardware staging
 
@@ -138,9 +138,9 @@ Career documentation records annualized savings for the defect-reduction, utiliz
 
 ## Resume bullets
 
-- Led Lean and Six Sigma manufacturing improvements spanning quality, equipment utilization, point-of-use material flow, and facility layout, translating shop-floor constraints into cost-justified and implemented process changes.
+- Led a Green Belt project, facilitated Lean events, and contributed to manufacturing improvements spanning quality, equipment utilization, point-of-use material flow, and facility layout, translating shop-floor constraints into cost-justified and implemented process changes.
 - Completed a Six Sigma Green Belt defect-reduction project that reduced rework and product-risk exposure while delivering documented annualized savings.
-- Analyzed heat-treatment utilization and batch behavior to redesign loading strategy, generating substantial documented annualized savings from an existing manufacturing asset.
+- Analyzed heat-treatment utilization and batch behavior to redesign loading strategy, generating annualized savings reported in private career records from an existing manufacturing asset.
 - Redesigned point-of-use hardware staging to reduce operator travel and assembly cycle time while improving repeatability of material presentation.
 - Facilitated recurring Kaizen events and supported a secondary manufacturing-facility layout using Lean Flex Flow principles.
 

@@ -26,16 +26,16 @@ Each case offers group/period filters, four calculated KPIs, group comparison, p
 - [Supplier delivery and quality performance](cases/supplier-performance/README.md) — Which supplier groups need corrective action or contingency planning?
 - [Capacity and backlog scenario planning](cases/capacity-backlog/README.md) — Which work centers are overloaded under a regular-time or overtime scenario?
 
-## BI & advanced analytics
+## BI & analytics
 
 - [Commercial pricing intelligence](cases/pricing-intelligence/README.md) — How do volume-weighted fictional selling prices differ by category?
-- [Lead-time prediction validation](cases/lead-time-validation/README.md) — Would a fictional load-based estimate outperform a simple baseline?
+- [Lead-time heuristic error demonstration](cases/lead-time-validation/README.md) — How do the errors of a fixed load heuristic compare with a constant baseline in this generated example?
 - [Executive operational performance](cases/executive-performance/README.md) — Where should operations leadership focus its weekly performance review?
 
 ## Technical validation
 
-Run `node dashboards/tests.js` and `python dashboards/verify_sql.py` from the repo root. Node and Python 3 are optional for the dashboard itself. SQL is SQLite-compatible and demonstrates aggregation, not SQL Server deployment. Full browser testing and independent review are outstanding. No hosted workflow or external cost is required.
+Run `node dashboards/tests.js` and `python dashboards/verify_sql.py` from the repo root. Node and Python 3 are optional for the dashboard itself. SQL is SQLite-compatible and demonstrates aggregation, not SQL Server deployment. Echo independently reported the original candidate's Node and SQLite tests passed. See [validation record](VALIDATION.md) for the exact revision and scope. The revised candidate requires rerun and browser testing. No hosted workflow or external cost is required.
 
 ## Evidence boundaries
 
-All metrics represent fictional scenarios. The historical narratives linked from each project are a separate evidence class. The lead-time model is a fixed synthetic heuristic, not deployed machine learning. The application demonstrates JavaScript, SQL, CSV data modeling and interactive BI concepts; it does not claim native Power BI, Tableau, R or Excel artifacts. No internal system mappings, real transaction amounts, actual thresholds, customer names, source code or specifications are included.
+All metrics represent fictional scenarios. The historical narratives linked from each project are a separate evidence class. The shared dashboard suite demonstrates descriptive aggregation; its fixed lead-time heuristic is an error demonstration, not model validation. A separate time-ordered fitting exercise is included in the [lead-time case](cases/lead-time-validation/README.md). Neither proves real predictive value. The application demonstrates JavaScript, SQL, CSV data modeling and interactive BI concepts; it does not claim native Power BI, Tableau, R or Excel artifacts. No internal system mappings, real transaction amounts, actual thresholds, customer names, source code or specifications are included.
