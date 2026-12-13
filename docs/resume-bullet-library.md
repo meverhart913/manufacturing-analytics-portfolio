@@ -4,9 +4,9 @@ Use the status and limits of each source case. Do not combine separate projects 
 
 ## [Manufacturing Process Improvement — From Constraint to Measured Result](../projects/process-improvement/README.md)
 
-- Led Lean and Six Sigma manufacturing improvements spanning quality, equipment utilization, point-of-use material flow, and facility layout, translating shop-floor constraints into cost-justified and implemented process changes.
+- Led a Green Belt project, facilitated Lean events, and contributed to manufacturing improvements spanning quality, equipment utilization, point-of-use material flow, and facility layout, translating shop-floor constraints into cost-justified and implemented process changes.
 - Completed a Six Sigma Green Belt defect-reduction project that reduced rework and product-risk exposure while delivering documented annualized savings.
-- Analyzed heat-treatment utilization and batch behavior to redesign loading strategy, generating substantial documented annualized savings from an existing manufacturing asset.
+- Analyzed heat-treatment utilization and batch behavior to redesign loading strategy, generating annualized savings reported in private career records from an existing manufacturing asset.
 - Redesigned point-of-use hardware staging to reduce operator travel and assembly cycle time while improving repeatability of material presentation.
 - Facilitated recurring Kaizen events and supported a secondary manufacturing-facility layout using Lean Flex Flow principles.
 

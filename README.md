@@ -2,13 +2,13 @@
 
 I connect shop-floor experience with analytics, ERP, automation, and Lean methods to solve manufacturing and supply-chain problems.
 
-My career spans more than 25 years: frontline work, logistics supervision, industrial manufacturing, continuous improvement, purchasing and planning, and production-control analytics. A B.S. in Mathematics and M.S. in Business Analytics complement that operating experience.
+My career experience spans frontline work, logistics supervision, industrial manufacturing, continuous improvement, purchasing and planning, and production-control analytics. A B.S. in Mathematics and M.S. in Business Analytics complement that operating experience.
 
 ## Start with the business results
 
 | Case study | Decision and contribution | Evidence status |
 |---|---|---|
-| [Manufacturing process improvement](projects/process-improvement/README.md) | Quality, equipment utilization, point-of-use flow, and cost justification | Completed historical projects; documented annualized savings |
+| [Manufacturing process improvement](projects/process-improvement/README.md) | Quality, equipment utilization, point-of-use flow, and cost justification | Completed historical projects; savings reported in private career records |
 | [Supply-chain resilience](projects/supply-chain-resilience/README.md) | Supplier development, constraint removal, and shortage response | Completed historical work; documented cost and continuity outcomes |
 | [Production document automation](projects/bonded-rod-automation/README.md) | Consolidated lookups, calculations, and document preparation | Implemented workflow; documented reduction in manual effort |
 
@@ -36,7 +36,7 @@ The [complete project catalog](docs/project-catalog.md) also covers routing-data
 
 - **M.S. Business Analytics**, University of North Carolina Wilmington, 2024 — GPA 3.9
 - **B.S. Mathematics**, Indiana University, 2020 — GPA 4.0
-- **Six Sigma Green Belt** and **Lean Flex Flow Master**, Baldor Electric Company — documented in career records
+- **Six Sigma Green Belt** and **Lean Flex Flow Master**, — documented in private career records; issuing employer withheld in this portfolio
 
 Applied toolkit: SQL Server, Excel, Power Query, VBA, SAP and SAP Business One, with C#/.NET/WPF in current development. Python is demonstrated through the runnable portfolio model. R and Tableau appear in career materials; this portfolio does not yet include a reviewed project artifact demonstrating those tools.
 
