@@ -1,0 +1,12 @@
+{
+  "training_rows": 96,
+  "test_rows": 48,
+  "training_end": "2025-08",
+  "test_start": "2025-09",
+  "slope": 0.28585365853658534,
+  "intercept": 3.1123780487804886,
+  "baseline": 10,
+  "model_mae": 1.7382113821138214,
+  "baseline_mae": 3,
+  "model_bias": -0.31843495934959326
+}

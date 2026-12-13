@@ -4,6 +4,10 @@ I connect shop-floor experience with analytics, ERP, automation, and Lean method
 
 My career experience spans frontline work, logistics supervision, industrial manufacturing, continuous improvement, purchasing and planning, and production-control analytics. A B.S. in Mathematics and M.S. in Business Analytics complement that operating experience.
 
+## Interactive analytics portfolio — candidate release
+
+[Explore the twelve dashboard case studies](dashboards/README.md) across operational excellence, ERP/digital manufacturing, supply chain/planning, and BI/analytics. The shared KPI template is a starting point; differentiated analytical methods and browser acceptance are required before recruiter release. All results are fictional. Download or clone to run locally.
+
 ## Start with the business results
 
 | Case study | Decision and contribution | Evidence status |

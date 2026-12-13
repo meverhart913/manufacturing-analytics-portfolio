@@ -1,0 +1,19 @@
+"use strict";
+const assert=require("node:assert/strict");const fs=require("node:fs");const path=require("node:path");const {metric,filtered,csv}=require("./model.js");const {TRACKS,CASES}=require("./data.js");
+let passed=0;function check(label,ok){assert.ok(ok,label);passed++;console.log("PASS "+label)}
+check("12 distinct cases",CASES.length===12&&new Set(CASES.map(c=>c.slug)).size===12);check("3 per track",TRACKS.every((_,i)=>CASES.filter(c=>c.track===i).length===3));
+for(const c of CASES){const rows=c.rows,keys=["id","month","group","record",...c.columns];check(c.slug+" count and unique IDs",rows.length===144&&new Set(rows.map(r=>r.id)).size===144);check(c.slug+" finite numeric fields",rows.every(r=>keys.every(k=>typeof r[k]==="string"||Number.isFinite(r[k]))));check(c.slug+" filter",filtered(rows,c.groups[1],"2025-03").length===4&&filtered(rows,"All","2025-03").length===12);check(c.slug+" finite metrics",c.metrics.every(m=>Number.isFinite(metric(rows,m))));check(c.slug+" bounded percentages",c.metrics.filter(m=>m.unit==="%"&&!m.name.includes("load")).every(m=>metric(rows,m)>=0&&metric(rows,m)<=100));check(c.slug+" exact CSV parity",csv(rows,keys)===fs.readFileSync(path.join(__dirname,"cases",c.slug,"data.csv"),"utf8"));}
+check("ratio of sums",metric([{a:1,b:1},{a:0,b:9}],{n:["a"],d:["b"],scale:100})===10);check("zero denominator",metric([{a:0,b:0}],{n:["a"],d:["b"],scale:1})===null);check("signed total",metric([{a:9,b:4}],{n:["a","-b"],d:null,scale:1})===5);check("empty selection total",metric([],{n:["a"],d:null,scale:1})===0);
+const invariants=[["quality-yield",r=>r.first_pass+r.recovered<=r.inspected&&r.first_pass>=0],["equipment-effectiveness",r=>r.good_ideal_min<=r.ideal_min&&r.ideal_min<=r.run_min&&r.run_min<=r.planned_min],["flow-bottlenecks",r=>r.queue_min+r.touch_min===r.elapsed_min],["erp-reconciliation",r=>r.matched===Number(r.target_present===1&&r.source_qty===r.target_qty)&&r.abs_variance===Math.abs(r.source_qty-r.target_qty)],["routing-integrity",r=>r.observed_ops===r.expected_ops-r.missing+r.duplicates&&r.clean===Number(!r.missing&&!r.duplicates)],["document-automation",r=>r.saved_min===r.manual_min-r.assisted_min&&r.complete+r.exception===1],["inventory-allocation",r=>r.covered===Math.min(r.qualified,r.demand)&&r.covered+r.shortfall===r.demand],["supplier-performance",r=>r.accepted<=r.received&&r.received<=r.ordered&&r.otif===Number(r.on_time===1&&r.received===r.ordered)],["capacity-backlog",r=>r.regular_gap===Math.max(0,r.required_hr-r.regular_hr)&&r.flex_gap===Math.max(0,r.required_hr-r.flex_hr)],["pricing-intelligence",r=>r.revenue===r.units*r.unit_price&&r.cost<=r.revenue],["lead-time-validation",r=>r.model_ae===Math.abs(r.model_days-r.actual_days)&&r.base_ae===Math.abs(r.baseline_days-r.actual_days)&&r.signed_error===r.model_days-r.actual_days],["executive-performance",r=>r.on_time<=r.due&&r.good<=r.started&&r.cost<=r.revenue]];for(const [slug,test] of invariants)check(slug+" business identity",CASES.find(c=>c.slug===slug).rows.every(test));
+// Case-shaped counterexamples independent of the generated fixture population.
+const bySlug=slug=>CASES.find(c=>c.slug===slug);
+const inv=bySlug("inventory-allocation").metrics[0];
+check("zero demand coverage unavailable",metric([{covered:0,demand:0}],inv)===null);
+const sup=bySlug("supplier-performance").metrics;
+check("zero received acceptance unavailable",metric([{accepted:0,received:0}],sup[2])===null);
+check("overreceipt not full-exact OTIF",metric([{otif:0,record:1}],sup[1])===0);
+check("negative margin remains negative",metric([{revenue:100,cost:130}],bySlug("pricing-intelligence").metrics[2])===-30);
+check("negative savings preserved",metric([{saved_min:-2}],bySlug("document-automation").metrics[0])===-2);
+check("empty group selection returns no records",filtered(CASES[0].rows,"unknown","All").length===0);
+check("empty ratio unavailable",metric([],CASES[0].metrics[0])===null);
+console.log(passed+" checks passed");
