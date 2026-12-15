@@ -1,1 +1,166 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Synthetic manufacturing and operations analytics case studies"><title>Michael Everhart | Analytics portfolio</title><link rel="stylesheet" href="style.css"><script defer src="model.js"></script><script defer src="data.js"></script><script defer src="app.js"></script></head><body><header><div class="wrap"><p class="eyebrow">MICHAEL EVERHART / PROFESSIONAL PORTFOLIO</p><h1>Manufacturing &amp; operations analytics</h1><p>Explore twelve decision-support case studies across four career tracks.</p><p class="notice">Synthetic demonstration • All records and calculated results are fictional. <a href="../README.md">Career evidence &amp; portfolio</a></p></div></header><main class="wrap"><nav id="navigation" aria-label="Case studies"></nav><section id="case" aria-labelledby="case-title"><p id="track" class="eyebrow"></p><h2 id="case-title"></h2><p id="question"></p><p><a id="method">Case methodology, SQL and data</a> · <a id="history">Related historical work</a></p><div class="filters"><label>Group <select id="group"></select></label><label>Period <select id="month"></select></label><label>Chart metric <select id="metric"></select></label><button id="reset">Reset</button><button id="export">Export filtered CSV</button></div><p id="count" role="status" aria-live="polite"></p><div id="kpis" class="kpis"></div><div class="charts"><section class="panel"><h3 id="group-title">Group comparison</h3><div id="group-chart"></div></section><section class="panel"><h3 id="trend-title">Period trend</h3><div id="trend-chart"></div></section></div><div class="panel decision"><h3>Decision &amp; interpretation</h3><p id="action"></p><p id="limit"></p></div><section class="panel"><h3>Filtered observations</h3><p id="table-note"></p><div class="scroll" tabindex="0" aria-label="Filtered data table"><table id="table"></table></div></section></section></main><footer class="wrap">Independent portfolio examples • No employer data or production claims • <a href="README.md">Reproduction guide</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Synthetic manufacturing and operations analytics case studies">
+  <title>Michael Everhart | Analytics portfolio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="cases/inventory-allocation/shared_pool_allocation.js"></script>
+  <script defer src="cases/inventory-allocation/shared_pool_data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">MICHAEL EVERHART / MANUFACTURING &amp; OPERATIONS ANALYTICS</p>
+      <h1>Interactive decision-support portfolio</h1>
+      <p>Twelve synthetic decision-support cases across four career tracks, paired with separate documented career results.</p>
+      <p class="notice">
+        Synthetic demonstration &bull; Fictional data only; not employer deployment or realized savings.
+        <a href="../README.md">Start with historical results</a> &middot;
+        <a href="../docs/role-map.md">Target role map</a>
+      </p>
+      <div class="featured-strip" aria-label="Featured demonstrations">
+        <span class="strip-label">Featured demos:</span>
+        <a href="#inventory-allocation">Inventory shared-pool allocation (Flagship)</a>
+        <a href="#capacity-backlog">Capacity &amp; backlog scenarios</a>
+        <a href="#lead-time-validation">Lead-time error &amp; holdout</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav id="navigation" aria-label="Case studies"></nav>
+
+    <section id="case" aria-labelledby="case-title">
+      <p id="track" class="eyebrow"></p>
+      <h2 id="case-title"></h2>
+      <p id="question"></p>
+      <p id="baseline-note" class="badge-note" hidden></p>
+      <p>
+        <a id="method">Case methodology, SQL and data</a> &middot;
+        <a id="history">Related historical work</a>
+      </p>
+      <div class="filters">
+        <label>Group <select id="group"></select></label>
+        <label>Period <select id="month"></select></label>
+        <label>Chart metric <select id="metric"></select></label>
+        <button id="reset" type="button">Reset</button>
+        <button id="export" type="button">Export filtered CSV</button>
+      </div>
+      <p id="count" role="status" aria-live="polite"></p>
+      <div id="kpis" class="kpis"></div>
+      <div class="charts">
+        <section class="panel">
+          <h3 id="group-title">Group comparison</h3>
+          <div id="group-chart"></div>
+        </section>
+        <section class="panel">
+          <h3 id="trend-title">Period trend</h3>
+          <div id="trend-chart"></div>
+        </section>
+      </div>
+      <div class="panel decision">
+        <h3>Decision &amp; interpretation</h3>
+        <p id="action"></p>
+        <p id="limit"></p>
+      </div>
+      <section class="panel">
+        <h3>Filtered observations</h3>
+        <p id="table-note"></p>
+        <div class="scroll" tabindex="0" aria-label="Filtered data table">
+          <table id="table"></table>
+        </div>
+      </section>
+    </section>
+
+    <section id="shared-pool-section" class="shared-pool" aria-labelledby="sp-title" hidden>
+      <div class="sp-header panel">
+        <p class="eyebrow">FLAGSHIP MODULE &bull; AUGMENTING-PATH CONSTRAINED ALLOCATION</p>
+        <h2 id="sp-title">Shared-pool constrained allocation (180 orders &middot; 18 pools)</h2>
+        <p id="sp-desc"></p>
+      </div>
+
+      <div class="sp-controls-grid">
+        <section class="panel sp-box" aria-labelledby="sp-runner-heading">
+          <h3 id="sp-runner-heading">1. Scenario runner (solves full 180-order dataset)</h3>
+          <div class="filters">
+            <label>Shortage scenario <select id="sp-scenario"></select></label>
+            <label>Extra pool shock (%) <input id="sp-shock" type="number" min="0" max="90" step="5" value="0"></label>
+            <button id="sp-run" type="button" class="primary">Run scenario</button>
+          </div>
+          <p id="sp-run-status" class="status-line" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel sp-box" aria-labelledby="sp-filter-heading">
+          <h3 id="sp-filter-heading">2. View filters (slices solved output &mdash; never reallocates)</h3>
+          <div class="filters">
+            <label>Family <select id="sp-group"></select></label>
+            <label>Due period <select id="sp-period"></select></label>
+            <label>Outcome <select id="sp-outcome"></select></label>
+            <button id="sp-reset-view" type="button">Reset view</button>
+          </div>
+          <div class="export-row">
+            <button id="sp-export-orders" type="button">Export solved orders CSV (view)</button>
+            <button id="sp-export-pools" type="button">Export pool &amp; edge ledger CSV (full run)</button>
+          </div>
+          <p id="sp-slice-status" class="status-line" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <div id="sp-kpis" class="kpis"></div>
+
+      <div class="charts">
+        <section class="panel">
+          <h3>Shared stock pool utilization (full run)</h3>
+          <div id="sp-pool-chart"></div>
+        </section>
+        <section class="panel">
+          <h3>Coverage &amp; shortfall by family (filtered view)</h3>
+          <div id="sp-family-chart"></div>
+        </section>
+      </div>
+
+      <div class="panel decision">
+        <h3>Shared-pool decision &amp; solver limitations</h3>
+        <p>
+          Prioritize due-date order sequencing across shared pools, verify cross-pool eligibility for partial-fill or
+          starved orders, and compare augmenting-path reassignment gains against naive single-pass assignment before
+          escalating shortages.
+        </p>
+        <p class="muted-note">
+          Bounded synthetic relational demo (180 orders, 18 pools; deterministic due-date then lexical-ID priority;
+          integer quantities; explicit eligibility only). Not a reservation system, cost-optimal solver, lot-splitting
+          engine, production scalability claim, or ERP execution tool.
+        </p>
+      </div>
+
+      <section class="panel sp-table-panel">
+        <h3>Solved order allocations</h3>
+        <p id="sp-orders-note"></p>
+        <div class="scroll" tabindex="0" aria-label="Solved order allocations table">
+          <table id="sp-orders-table"></table>
+        </div>
+      </section>
+
+      <section class="panel sp-table-panel">
+        <h3>Shared stock pool ledger (full run)</h3>
+        <p id="sp-pools-note"></p>
+        <div class="scroll" tabindex="0" aria-label="Shared stock pool ledger table">
+          <table id="sp-pools-table"></table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    Independent portfolio examples &bull; No employer data or production claims &bull;
+    <a href="README.md">Reproduction guide</a> &middot;
+    <a href="VALIDATION.md">Validation record</a>
+  </footer>
+</body>
+</html>
